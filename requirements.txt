@@ -1,0 +1,11 @@
+fastapi==0.115.6
+uvicorn[standard]==0.34.0
+httpx==0.28.1
+pydantic-settings==2.7.1
+google-genai==1.21.1
+supabase==2.15.0
+google-api-python-client==2.156.0
+google-auth==2.37.0
+pytz==2024.2
+requests==2.32.3
+beautifulsoup4==4.12.3
