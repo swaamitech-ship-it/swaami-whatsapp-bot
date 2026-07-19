@@ -56,6 +56,10 @@ async def receive_webhook(request: Request, background: BackgroundTasks):
     for entry in payload.get("entry", []):
         for change in entry.get("changes", []):
             value = change.get("value", {})
+            for status in value.get("statuses", []):
+                log.info("Delivery status: %s -> %s | errors: %s",
+                         status.get("recipient_id"), status.get("status"),
+                         status.get("errors"))
             for msg in value.get("messages", []):
                 message_id = msg.get("id", "")
                 wa_id = msg.get("from", "")
